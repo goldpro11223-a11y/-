@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>명동의류 (MYEONGDONG APPAREL) | 수원 팔달문 정장·의류 전문</title>
+    <meta name="description" content="2016년부터 이어온 품격 있는 핏, 수원 팔달문 정장·의류 도매 및 소매 전문 명동의류 공식 웹사이트입니다.">
+    
+    <!-- Google Fonts: Noto Sans KR & Noto Serif KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        ivoryDark: '#F2EFE9',
+                        charcoal: '#1E1E1E',
+                        charcoalLight: '#3A3A3A',
+                        gold: '#8C6D46',
+                        goldDark: '#705534',
+                        goldLight: '#B0926A',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Minimal Styles for Smooth Transitions & Scrollbar -->
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1E1E1E;
+            font-family: 'Noto Sans KR', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-serif-kr {
+            font-family: 'Noto Serif KR', serif;
+        }
+        /* 토스트 알림 애니메이션 */
+        #toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+            pointer-events: auto;
+        }
+        #toast.hide {
+            opacity: 0;
+            transform: translate(-50%, 20px);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- ==================== 1. 상단 고정 헤더 ==================== -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 브랜드 로고 -->
+                <a href="#top" class="flex flex-col group focus:outline-none">
+                    <span class="font-serif-kr text-2xl font-bold tracking-tight text-charcoal group-hover:text-gold transition-colors">
+                        명동의류
+                    </span>
+                    <span class="text-[10px] tracking-[0.22em] text-gold font-medium uppercase">
+                        MYEONGDONG APPAREL
+                    </span>
+                </a>
+
+                <!-- 데스크톱 네비게이션 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-charcoal/80 hover:text-gold transition-colors py-2">브랜드 소개</a>
+                    <a href="#collection" class="text-sm font-medium text-charcoal/80 hover:text-gold transition-colors py-2">취급 품목</a>
+                    <a href="#business" class="text-sm font-medium text-charcoal/80 hover:text-gold transition-colors py-2">도·소매 안내</a>
+                    <a href="#location" class="text-sm font-medium text-charcoal/80 hover:text-gold transition-colors py-2">오시는 길</a>
+                    <a href="#location" class="ml-2 px-5 py-2.5 rounded-lg bg-charcoal text-ivory text-sm font-medium hover:bg-gold transition-colors shadow-sm">
+                        매장 방문 안내
+                    </a>
+                </nav>
+
+                <!-- 모바일 햄버거 버튼 -->
+                <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="md:hidden p-3 rounded-lg text-charcoal hover:bg-ivoryDark focus:outline-none transition-colors">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory border-b border-charcoal/10 shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#about" class="mobile-link block px-4 py-3.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryDark hover:text-gold transition-colors">브랜드 소개</a>
+                <a href="#collection" class="mobile-link block px-4 py-3.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryDark hover:text-gold transition-colors">취급 품목</a>
+                <a href="#business" class="mobile-link block px-4 py-3.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryDark hover:text-gold transition-colors">도·소매 안내</a>
+                <a href="#location" class="mobile-link block px-4 py-3.5 rounded-lg text-base font-medium text-charcoal hover:bg-ivoryDark hover:text-gold transition-colors">오시는 길</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. 히어로 섹션 ==================== -->
+    <section id="top" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden bg-charcoal text-ivory">
+        <!-- 배경 이미지 및 오버레이 -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1920&q=80" 
+                alt="클래식 테일러링 정장 배경" 
+                class="w-full h-full object-cover opacity-30"
+                onerror="this.style.display='none';"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- 신뢰 배지 -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs sm:text-sm font-medium tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-goldLight"></span>
+                    <span>SINCE 2016 · 수원 팔달문 정장·의류 도매 및 소매 전문</span>
+                </div>
+
+                <!-- 메인 카피 -->
+                <h1 class="font-serif-kr text-3xl sm:text-4xl lg:text-5xl font-bold leading-snug lg:leading-tight text-ivory mb-6">
+                    2016년부터 이어온 품격 있는 핏,<br>
+                    수원 팔달문 정장·의류 전문<br class="sm:hidden"> <span class="text-goldLight">명동의류</span>
+                </h1>
+
+                <!-- 서브 카피 -->
+                <p class="text-base sm:text-lg text-ivory/80 leading-relaxed mb-10 max-w-2xl font-light">
+                    클래식한 비즈니스 정장부터 포근한 시즌 니트, 실용적인 데일리 웨어까지. 
+                    10년 동안 쌓아온 안목과 도·소매 직거래의 합리적인 가격으로 변치 않는 옷의 가치를 전합니다.
+                </p>
+
+                <!-- CTA 버튼 2개 -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#collection" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gold text-white font-medium text-base hover:bg-goldDark transition-all shadow-lg hover:shadow-xl">
+                        취급 품목 보기
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                    <a href="#location" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-ivory/10 text-ivory border border-ivory/30 font-medium text-base hover:bg-ivory hover:text-charcoal transition-all backdrop-blur-sm">
+                        매장 오시는 길
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 핵심 강점 4가지 (브랜드 소개) ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 섹션 타이틀 -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">WHY MYEONGDONG APPAREL</span>
+                <h2 class="font-serif-kr text-3xl sm:text-4xl font-bold text-charcoal mt-3 mb-4">
+                    신뢰로 입는 명동의류의 4가지 기준
+                </h2>
+                <p class="text-charcoal/70 text-sm sm:text-base leading-relaxed">
+                    유행에 휩쓸리지 않는 단정한 실루엣과 탄탄한 원단, 그리고 정직한 유통으로 고객님께 가장 어울리는 옷을 제안합니다.
+                </p>
+            </div>
+
+            <!-- 4가지 강점 카드 그리드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- 카드 1 -->
+                <div class="bg-white rounded-2xl p-8 border border-charcoal/5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-ivoryDark flex items-center justify-center text-gold mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif-kr text-lg font-bold text-charcoal mb-3">2016년 설립 10년 노하우</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">
+                        2016년 8월 개업 이래 한자리를 지켜온 업력으로, 고객의 체형과 상황에 가장 알맞은 의류를 정확히 추천해 드립니다.
+                    </p>
+                </div>
+
+                <!-- 카드 2 -->
+                <div class="bg-white rounded-2xl p-8 border border-charcoal/5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-ivoryDark flex items-center justify-center text-gold mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif-kr text-lg font-bold text-charcoal mb-3">정장 전문 큐레이션</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">
+                        비즈니스·예복·행사 등 목적에 맞는 정장을 주력으로 취급하며, 원단의 촉감과 마감 완성도를 꼼꼼히 검수합니다.
+                    </p>
+                </div>
+
+                <!-- 카드 3 -->
+                <div class="bg-white rounded-2xl p-8 border border-charcoal/5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-ivoryDark flex items-center justify-center text-gold mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif-kr text-lg font-bold text-charcoal mb-3">도매·소매 직거래 가격</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">
+                        도매와 소매를 함께 운영하는 탄탄한 유통망을 통해 불필요한 마진을 줄이고 합리적인 가격으로 고품질 의류를 제공합니다.
+                    </p>
+                </div>
+
+                <!-- 카드 4 -->
+                <div class="bg-white rounded-2xl p-8 border border-charcoal/5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-ivoryDark flex items-center justify-center text-gold mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif-kr text-lg font-bold text-charcoal mb-3">수원 팔달문 중심 상권</h3>
+                    <p class="text-sm text-charcoal/70 leading-relaxed">
+                        수원 팔달문로 핵심 위치에 자리하여 대중교통과 도보 접근성이 뛰어나며, 매장에서 직접 피팅 후 구매하실 수 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 주요 취급 품목 갤러리 ==================== -->
+    <section id="collection" class="py-20 lg:py-28 bg-ivoryDark/70 border-y border-charcoal/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+                <div>
+                    <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">COLLECTION</span>
+                    <h2 class="font-serif-kr text-3xl sm:text-4xl font-bold text-charcoal mt-3">
+                        주요 취급 품목
+                    </h2>
+                </div>
+                <p class="text-charcoal/70 text-sm sm:text-base max-w-md">
+                    격식 있는 자리의 정장부터 계절감 있는 니트, 편안한 데일리 상의까지 폭넓은 라인업을 만나보세요.
+                </p>
+            </div>
+
+            <!-- 3개 품목 카드 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 품목 1: 비즈니스 & 클래식 정장 -->
+                <article class="group bg-white rounded-2xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-charcoal/10">
+                        <img 
+                            src="https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=900&q=80" 
+                            alt="비즈니스 및 클래식 정장" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/2A2A2A/FAF8F5?text=Classic+Suit+Collection';"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-charcoal/85 text-ivory text-xs font-medium backdrop-blur-sm">
+                            주력 종목 · 정장
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="font-serif-kr text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">
+                            비즈니스 & 클래식 정장
+                        </h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5 flex-1">
+                            체형별 자연스러운 핏과 고급스러운 드레이프감을 살린 명동의류의 핵심 라인입니다. 
+                            비즈니스 수트, 면접·예복 정장, 단품 자켓 및 슬랙스까지 폭넓은 사이즈로 준비되어 있습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-charcoal/10">
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#체형별맞춤핏</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#고급원단</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#비즈니스수트</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 품목 2: 시즌 니트 & 아우터 컬렉션 -->
+                <article class="group bg-white rounded-2xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-charcoal/10">
+                        <img 
+                            src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80" 
+                            alt="시즌 니트 및 아우터 컬렉션" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/8C6D46/FAF8F5?text=Season+Knit+%26+Outer';"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold/90 text-white text-xs font-medium backdrop-blur-sm">
+                            시즌 추천
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="font-serif-kr text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">
+                            시즌 니트 & 아우터 컬렉션
+                        </h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5 flex-1">
+                            따뜻한 베이지·브라운·그레이 톤의 차분하고 포근한 시즌 의류 컬렉션입니다. 
+                            정장 이너로도 손색없는 부드러운 니트웨어와 계절에 어울리는 코트·가디건을 엄선했습니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-charcoal/10">
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#웜톤컬러</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#포근한니트</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#시즌아우터</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 품목 3: 데일리 베이직 & 컬러 웨어 -->
+                <article class="group bg-white rounded-2xl overflow-hidden border border-charcoal/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-charcoal/10">
+                        <img 
+                            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" 
+                            alt="데일리 베이직 및 컬러 웨어" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/3A3A3A/FAF8F5?text=Daily+Basic+Wear';"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-charcoal/85 text-ivory text-xs font-medium backdrop-blur-sm">
+                            데일리 에센셜
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col">
+                        <h3 class="font-serif-kr text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">
+                            데일리 베이직 & 컬러 웨어
+                        </h3>
+                        <p class="text-sm text-charcoal/75 leading-relaxed mb-5 flex-1">
+                            화이트·블랙 등 기본 색상부터 포인트가 되는 다채로운 컬러까지 갖춘 깔끔한 데일리 상의 및 이너웨어입니다. 
+                            세탁 후에도 변형이 적은 탄탄한 소재로 일상 속 편안함을 더합니다.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-charcoal/10">
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#다채로운컬러</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#깔끔한이너</span>
+                            <span class="px-3 py-1 rounded-md bg-ivory text-charcoal/80 text-xs font-medium">#탄탄한소재</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. 도매 및 소매 거래 안내 ==================== -->
+    <section id="business" class="py-20 lg:py-28 bg-ivory">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">WHOLESALE & RETAIL</span>
+                <h2 class="font-serif-kr text-3xl sm:text-4xl font-bold text-charcoal mt-3 mb-4">
+                    도매 및 소매 거래 안내
+                </h2>
+                <p class="text-charcoal/70 text-sm sm:text-base leading-relaxed">
+                    명동의류는 개인 고객을 위한 매장 소매 판매와 사업자·단체를 위한 도매 공급을 모두 지원합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 소매 구매 안내 -->
+                <div class="bg-white rounded-2xl p-8 sm:p-10 border border-charcoal/10 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-ivoryDark text-gold text-xs font-bold tracking-wider">RETAIL · 개인 고객</span>
+                        <span class="text-charcoal/40 font-serif-kr text-2xl font-bold">01</span>
+                    </div>
+                    <h3 class="font-serif-kr text-2xl font-bold text-charcoal mb-4">매장 방문 소매 구매</h3>
+                    <p class="text-sm text-charcoal/75 leading-relaxed mb-8">
+                        수원 팔달문 매장에 방문하시면 다양한 정장과 시즌 의류를 직접 착용해 보시고, 전문가의 체형별 핏 상담을 받아보실 수 있습니다.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal">매장 방문 및 용도 상담</p>
+                                <p class="text-xs text-charcoal/65 mt-0.5">비즈니스, 행사, 데일리 등 원하시는 스타일과 예산에 맞춰 추천</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal">직접 피팅 및 사이즈 체크</p>
+                                <p class="text-xs text-charcoal/65 mt-0.5">어깨선, 기장, 품 등 편안하고 단정한 핏 확인</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                            <div>
+                                <p class="text-sm font-semibold text-charcoal">합리적인 가격으로 즉시 구매</p>
+                                <p class="text-xs text-charcoal/65 mt-0.5">도·소매 병행 매장의 정직한 가격으로 만족스러운 쇼핑</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 도매 및 단체 주문 안내 -->
+                <div class="bg-charcoal text-ivory rounded-2xl p-8 sm:p-10 shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3.5 py-1 rounded-full bg-gold/25 text-goldLight text-xs font-bold tracking-wider">WHOLESALE · 거래처/단체</span>
+                        <span class="text-ivory/25 font-serif-kr text-2xl font-bold">02</span>
+                    </div>
+                    <h3 class="font-serif-kr text-2xl font-bold text-ivory mb-4">도매 공급 및 단체 주문</h3>
+                    <p class="text-sm text-ivory/75 leading-relaxed mb-8">
+                        의류 소매점 사입, 기업·관공서 단체 정장 및 유니폼 주문 등 대량 거래를 위한 안정적인 공급망과 세금계산서 발행을 지원합니다.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivory">품목·수량 및 샘플 협의</p>
+                                <p class="text-xs text-ivory/65 mt-0.5">매장 방문 상담을 통해 원단, 디자인, 필요 수량 확인</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivory">도매 단가 견적 및 발주</p>
+                                <p class="text-xs text-ivory/65 mt-0.5">수량에 따른 합리적 도매가 산출 및 정식 거래 계약</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-gold text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
+                            <div>
+                                <p class="text-sm font-semibold text-ivory">검수 출고 및 세금계산서 발행</p>
+                                <p class="text-xs text-ivory/65 mt-0.5">일반과세자 정식 사업자로 투명한 증빙 및 신속한 납품 진행</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. 오시는 길 & 매장 정보 ==================== -->
+    <section id="location" class="py-20 lg:py-28 bg-ivoryDark/70 border-t border-charcoal/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-gold text-xs font-semibold tracking-[0.2em] uppercase">LOCATION & STORE INFO</span>
+                <h2 class="font-serif-kr text-3xl sm:text-4xl font-bold text-charcoal mt-3 mb-4">
+                    오시는 길 & 매장 정보
+                </h2>
+                <p class="text-charcoal/70 text-sm sm:text-base">
+                    수원 팔달문 중심 상권에 위치하여 언제든 편하게 방문하실 수 있습니다.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl overflow-hidden border border-charcoal/10 shadow-md">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- 좌측: 약도 비주얼 카드 -->
+                    <div class="lg:col-span-5 bg-charcoal text-ivory p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 text-goldLight text-xs font-medium mb-6">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                수원 팔달문 매장
+                            </div>
+                            <h3 class="font-serif-kr text-2xl font-bold mb-3">명동의류 본점</h3>
+                            <p class="text-ivory/80 text-sm leading-relaxed mb-2">
+                                도로명: 경기도 수원시 팔달구 팔달문로 6-1
+                            </p>
+                            <p class="text-ivory/60 text-xs mb-8">
+                                지번: 경기도 수원시 팔달구 영동 5-11
+                            </p>
+                        </div>
+
+                        <!-- 지도 바로가기 버튼 -->
+                        <div class="relative z-10 space-y-3">
+                            <button id="copy-address-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-goldDark text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                도로명 주소 복사하기
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <a href="https://map.naver.com/p/search/경기도%20수원시%20팔달구%20팔달문로%206-1" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#03C75A]/90 hover:bg-[#03C75A] text-white font-medium text-xs sm:text-sm text-center transition-colors">
+                                    네이버 지도
+                                </a>
+                                <a href="https://map.kakao.com/link/search/경기도%20수원시%20팔달구%20팔달문로%206-1" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-[#FEE500] hover:bg-[#f0d800] text-charcoal font-semibold text-xs sm:text-sm text-center transition-colors">
+                                    카카오맵
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 우측: 상세 영업시간 및 문의 안내 -->
+                    <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center">
+                        <div class="space-y-7">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-charcoal text-base mb-1">영업시간 안내</h4>
+                                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                                        매일 10:00 ~ 20:00 <span class="text-charcoal/50">(명절 및 정기 휴무일은 매장 사정에 따라 변동될 수 있습니다)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-charcoal text-base mb-1">방문 및 주차 안내</h4>
+                                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                                        수원 팔달문(남문) 로터리 및 영동시장 인근에 위치해 있습니다. 
+                                        대중교통 이용 시 '팔달문·지동시장' 정류장에서 도보 3분 거리이며, 자차 이용 시 인근 공영주차장을 이용해 주세요.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-ivoryDark text-gold flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-charcoal text-base mb-1">도매·단체 및 상품 문의</h4>
+                                    <p class="text-sm text-charcoal/75 leading-relaxed">
+                                        정장 피팅, 사이즈 재고 확인 및 도매 거래 상담은 매장에 직접 방문해 주시면 대표자가 정성껏 안내해 드립니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. 푸터 ==================== -->
+    <footer class="bg-charcoal text-ivory/80 pt-16 pb-12 border-t border-ivory/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-8 pb-10 border-b border-ivory/10">
+                <!-- 브랜드명 -->
+                <div>
+                    <div class="font-serif-kr text-2xl font-bold text-ivory mb-1">명동의류</div>
+                    <div class="text-[11px] tracking-[0.2em] text-goldLight uppercase mb-4">MYEONGDONG APPAREL</div>
+                    <p class="text-xs text-ivory/60 max-w-xs leading-relaxed">
+                        2016년부터 수원 팔달문에서 정직한 품질과 품격 있는 핏을 제안하는 정장·의류 전문 매장입니다.
+                    </p>
+                </div>
+
+                <!-- 사업자 정보 -->
+                <div class="text-xs sm:text-sm space-y-2 text-ivory/75">
+                    <p><span class="text-ivory/45 mr-2">상호</span> 명동의류 <span class="mx-2 text-ivory/25">|</span> <span class="text-ivory/45 mr-2">대표자</span> 김익기</p>
+                    <p><span class="text-ivory/45 mr-2">사업자등록번호</span> 252-01-00554 <span class="mx-2 text-ivory/25">|</span> <span class="text-ivory/45 mr-2">개업연월일</span> 2016년 08월 01일</p>
+                    <p><span class="text-ivory/45 mr-2">업태 / 종목</span> 도매 및 소매업 / 정장</p>
+                    <p><span class="text-ivory/45 mr-2">사업장소재지</span> 경기도 수원시 팔달구 팔달문로 6-1 (경기도 수원시 팔달구 영동 5-11)</p>
+                </div>
+            </div>
+
+            <!-- 하단 저작권 및 약관 링크 -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/50">
+                <p>&copy; <span id="current-year">2026</span> 명동의류 (MYEONGDONG APPAREL). All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <button type="button" onclick="openModal('terms')" class="hover:text-ivory transition-colors underline underline-offset-4">
+                        이용약관
+                    </button>
+                    <button type="button" onclick="openModal('privacy')" class="hover:text-ivory transition-colors underline underline-offset-4">
+                        개인정보처리방침
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 토스트 알림 ==================== -->
+    <div id="toast" role="status" aria-live="polite" class="hide fixed bottom-8 left-1/2 z-50 px-6 py-3.5 rounded-xl bg-charcoal text-ivory text-sm font-medium shadow-2xl border border-gold/40 flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-goldLight shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-message">주소가 클립보드에 복사되었습니다.</span>
+    </div>
+
+    <!-- ==================== 이용약관 / 개인정보처리방침 모달 ==================== -->
+    <div id="policy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-ivory rounded-2xl max-w-lg w-full max-h-[80vh] flex flex-col shadow-2xl border border-charcoal/10 overflow-hidden">
+            <!-- 모달 헤더 -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-charcoal/10 bg-white">
+                <h3 id="modal-title" class="font-serif-kr text-lg font-bold text-charcoal">이용약관</h3>
+                <button type="button" onclick="closeModal()" aria-label="닫기" class="p-2 rounded-lg text-charcoal/60 hover:text-charcoal hover:bg-ivoryDark transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- 모달 본문 -->
+            <div id="modal-content" class="p-6 overflow-y-auto text-sm text-charcoal/80 leading-relaxed space-y-4">
+                <!-- JS로 동적 삽입 -->
+            </div>
+            <!-- 모달 푸터 -->
+            <div class="px-6 py-4 border-t border-charcoal/10 bg-white flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-charcoal text-ivory text-sm font-medium hover:bg-gold transition-colors">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 순수 JavaScript ==================== -->
+    <script>
+        // 1. 모바일 햄버거 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 2. 스크롤 시 헤더 그림자 효과
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+
+        // 3. 도로명 주소 복사 및 토스트 알림 (iFrame 환경 호환 execCommand 사용)
+        const copyAddressBtn = document.getElementById('copy-address-btn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        let toastTimer = null;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('hide');
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+            }, 2800);
+        }
+
+        copyAddressBtn.addEventListener('click', () => {
+            const addressText = '경기도 수원시 팔달구 팔달문로 6-1';
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = addressText;
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('도로명 주소가 복사되었습니다: ' + addressText);
+            } catch (err) {
+                showToast('주소 복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+            }
+        });
+
+        // 4. 이용약관 및 개인정보처리방침 모달
+        const policyModal = document.getElementById('policy-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        const policyTexts = {
+            terms: {
+                title: '이용약관',
+                html: `
+                    <p class="font-semibold text-charcoal">제1조 (목적)</p>
+                    <p>본 약관은 명동의류(이하 "회사")가 운영하는 공식 안내 웹사이트의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정함을 목적으로 합니다.</p>
+                    <p class="font-semibold text-charcoal">제2조 (서비스의 내용)</p>
+                    <p>본 사이트는 명동의류의 브랜드 소개, 취급 품목 안내, 도매 및 소매 거래 절차, 매장 위치 정보 등을 제공하는 정보 안내용 페이지입니다.</p>
+                    <p class="font-semibold text-charcoal">제3조 (지식재산권)</p>
+                    <p>본 웹사이트에 게시된 상표, 텍스트 및 디자인에 관한 권리는 회사에 귀속되며, 사전 동의 없는 무단 복제 및 상업적 이용을 금합니다.</p>
+                `
+            },
+            privacy: {
+                title: '개인정보처리방침',
+                html: `
+                    <p class="font-semibold text-charcoal">1. 개인정보의 수집 및 이용</p>
+                    <p>명동의류 공식 웹사이트는 별도의 회원가입이나 온라인 결제 기능을 제공하지 않으며, 웹사이트 이용 과정에서 이용자의 개인정보를 수집·저장하지 않습니다.</p>
+                    <p class="font-semibold text-charcoal">2. 오프라인 거래 시 개인정보 처리</p>
+                    <p>매장 방문 및 도매 거래 과정에서 세금계산서 발행 등 법령상 필요한 경우에 한해 최소한의 사업자 정보만을 처리하며, 목적 달성 후 관련 법령에 따라 안전하게 관리·파기합니다.</p>
+                    <p class="font-semibold text-charcoal">3. 개인정보 보호책임자</p>
+                    <p>상호: 명동의류 / 대표자: 김익기 / 사업장소재지: 경기도 수원시 팔달구 팔달문로 6-1</p>
+                `
+            }
+        };
+
+        function openModal(type) {
+            const data = policyTexts[type];
+            if (!data) return;
+            modalTitle.textContent = data.title;
+            modalContent.innerHTML = data.html;
+            policyModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            policyModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 모달 바깥 영역 클릭 시 닫기
+        policyModal.addEventListener('click', (e) => {
+            if (e.target === policyModal) closeModal();
+        });
+
+        // ESC 키로 모달 닫기
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !policyModal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // 현재 연도 자동 업데이트
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
